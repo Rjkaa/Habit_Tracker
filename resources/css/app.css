@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ink: #1f2937;
+    --color-paper: #f7f5f0;
+    --color-mist: #e9ece5;
+    --color-accent: #295d4f;
+    --color-accent-soft: #dce9e0;
+    --color-clay: #b86f52;
+}
+
+@layer base {
+    body {
+        @apply text-slate-800 antialiased;
+        background:
+            radial-gradient(circle at top left, rgba(209, 227, 216, 0.9), transparent 35%),
+            radial-gradient(circle at top right, rgba(240, 223, 211, 0.85), transparent 30%),
+            linear-gradient(180deg, #f8f5ee 0%, #f3efe6 100%);
+    }
+
+    ::selection {
+        background: rgba(41, 93, 79, 0.18);
+    }
+}
+
+@layer components {
+    .shell-surface {
+        @apply border border-white/60 bg-white/80 shadow-[0_20px_60px_-28px_rgba(15,23,42,0.32)] backdrop-blur-xl;
+    }
+
+    .section-card {
+        @apply rounded-[2rem] border border-white/60 bg-white/78 shadow-[0_24px_70px_-34px_rgba(15,23,42,0.32)] backdrop-blur-xl;
+    }
+
+    .section-muted {
+        @apply rounded-[2rem] border border-white/55 bg-[#f6f1e8]/90 shadow-[0_24px_70px_-36px_rgba(15,23,42,0.22)];
+    }
+
+    .pill-label {
+        @apply text-[0.72rem] font-extrabold uppercase tracking-[0.28em] text-[#295d4f];
+    }
+
+    .field-input {
+        @apply w-full rounded-[1.15rem] border border-slate-300/80 bg-white/90 px-4 py-3.5 text-sm text-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] outline-none transition placeholder:text-slate-400 focus:border-[#295d4f] focus:ring-4 focus:ring-[#dce9e0];
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-[1.1rem] bg-[#1f3f37] px-5 py-3 font-semibold text-white transition hover:bg-[#173129];
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-[1.1rem] border border-[#d4dbd2] bg-white/85 px-5 py-3 font-semibold text-slate-700 transition hover:bg-[#f4f1ea];
+    }
+
+    .btn-soft {
+        @apply inline-flex items-center justify-center rounded-[1.1rem] bg-[#e3ede6] px-5 py-3 font-semibold text-[#23483d] transition hover:bg-[#d6e6dc];
+    }
+}
